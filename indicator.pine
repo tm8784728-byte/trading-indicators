@@ -1,0 +1,32 @@
+Pine Script
+//@version=5
+indicator("EMA Ribbon & Trend Signals", overlay=true)
+
+// Cấu hình độ dài các đường EMA
+ema50Len  = input.int(50, title="EMA 50 Length")
+ema100Len = input.int(100, title="EMA 100 Length")
+ema150Len = input.int(150, title="EMA 150 Length")
+ema200Len = input.int(200, title="EMA 200 Length")
+
+// Tính toán giá trị EMA
+ema50  = ta.ema(close, ema50Len)
+ema100 = ta.ema(close, ema100Len)
+ema150 = ta.ema(close, ema150Len)
+ema200 = ta.ema(close, ema200Len)
+
+// Vẽ các đường EMA lên biểu đồ
+plot(ema50,  color=color.new(color.blue, 0),   linewidth=2, title="EMA 50")
+plot(ema100, color=color.new(color.orange, 0), linewidth=2, title="EMA 100")
+plot(ema150, color=color.new(color.purple, 0), linewidth=2, title="EMA 150")
+plot(ema200, color=color.new(color.red, 0),    linewidth=3, title="EMA 200")
+
+// Tín hiệu giao cắt giữa EMA 50 và EMA 200 (Golden Cross / Death Cross)
+bullishCross = ta.crossover(ema50, ema200)
+bearishCross = ta.crossunder(ema50, ema200)
+
+plotshape(bullishCross, title="Buy Signal",  location=location.belowbar, color=color.green, style=shape.triangleup,   size=size.small, text="BUY")
+plotshape(bearishCross, title="Sell Signal", location=location.abovebar, color=color.red,   style=shape.triangledown, size=size.small, text="SELL")
+
+// Cài đặt cảnh báo (Alerts)
+alertcondition(bullishCross, title="Golden Cross (EMA50 > EMA200)", message="EMA 50 crossed above EMA 200!")
+alertcondition(bearishCross, title="Death Cross (EMA50 < EMA200)",  message="EMA 50 crossed below EMA 200!")
